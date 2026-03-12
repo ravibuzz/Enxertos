@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado: Enxertos - Treinamento Médico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .option-card { transition: all 0.2s ease-in-out; }
+        .explanation-content p { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased pb-20">
+
+    <!-- Sticky Header / Placar -->
+    <header class="sticky top-0 z-50 bg-white shadow-md border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-blue-800">Treinamento: Enxertos</h1>
+            <div class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full font-semibold text-sm">
+                Acertos: <span id="score">0</span> / 24
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <div class="mb-8 text-center">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Simulado de Cirurgia Plástica e Reconstrutiva</h2>
+            <p class="text-slate-600">Questões de alto nível focadas em provas de Residência Médica, ENARE e exames de faculdade. Escolha a alternativa e clique em "Verificar Resposta" para ler o gabarito comentado.</p>
+        </div>
+
+        <div id="quiz-container" class="space-y-12">
+            <!-- Questões serão renderizadas aqui pelo JavaScript -->
+        </div>
+
+        <div class="mt-12 flex justify-center hidden" id="finish-container">
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300">
+                Voltar ao Topo
+            </button>
+        </div>
+    </main>
+
+    <script>
+        const quizData = [
+            {
+                topic: "Tópico 1: Fisiologia da Integração e Avaliação do Leito Receptor",
+                questions: [
+                    {
+                        id: 1,
+                        text: "Um paciente de 38 anos, vítima de trauma desluvante em membro inferior direito, apresenta extensa área cruenta. Após desbridamentos seriados, o cirurgião planeja a cobertura da lesão. Durante a inspeção do leito receptor, observa-se exposição de diversas estruturas. Qual das condições abaixo constitui uma contraindicação absoluta para a integração direta de um enxerto cutâneo, exigindo outra estratégia reconstrutiva?",
+                        options: [
+                            { id: 'A', text: "Presença de tecido muscular íntegro com perdas focais da fáscia muscular adjacente." },
+                            { id: 'B', text: "Exposição da calota craniana sem a presença de periósteo viável." },
+                            { id: 'C', text: "Leito composto primariamente por tecido celular subcutâneo bem vascularizado." },
+                            { id: 'D', text: "Presença de cartilagem auricular recoberta por pericôndrio hígido." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A está incorreta:</strong> Fáscia muscular ou músculo íntegro exposto são leitos altamente vascularizados e excelentes para receber enxertos.<br>
+                        <strong>B está correta:</strong> A calota craniana sem periósteo (osso denudado de sua fina camada conectiva vascular) é um tecido paucivascularizado. O enxerto livre, sendo avascular, não terá como obter nutrição no leito por capilaridade ou inosculação precoce, o que contraindica o enxerto direto (necessita de debridamento da cortical externa para promover sangramento medular, ou confecção de retalho).<br>
+                        <strong>C está incorreta:</strong> Derme profunda ou subcutâneo hígido são ótimas opções de leito vascularizado.<br>
+                        <strong>D está incorreta:</strong> Cartilagem COM pericôndrio é um leito viável. A contraindicação seria cartilagem desnuda (sem pericôndrio).`
+                    },
+                    {
+                        id: 2,
+                        text: "Uma criança de 8 anos sofreu queimadura térmica de 2º grau profundo em tronco anterior. No 14º dia, a área foi enxertada. Nas primeiras 24 horas pós-operatórias, o enxerto adquire coloração pálida, levemente edemaciada, e há um aumento mensurável de seu peso. Sobre o fenômeno fisiológico que domina esta fase inicial de integração, é correto afirmar:",
+                        options: [
+                            { id: 'A', text: "Ocorre a inosculação capilar direta a partir dos vasos da derme profunda do leito receptor." },
+                            { id: 'B', text: "O edema decorre da absorção passiva do transudato do leito, podendo aumentar o peso do enxerto em até 40%." },
+                            { id: 'C', text: "Há proliferação ativa de miofibroblastos garantindo a fixação mecânica primária do tecido." },
+                            { id: 'D', text: "A neovascularização já está estabelecida, promovendo a nutrição celular através de anastomoses precoces." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A está incorreta:</strong> A inosculação não domina as primeiras 24 horas, mas sim o período entre o 2º e o 6º dia pós-operatório.<br>
+                        <strong>B está correta:</strong> Nas primeiras 24-48 horas, a viabilidade do enxerto depende inteiramente da Embebição Plasmática. O enxerto absorve o transudato e soro do leito de forma passiva, inchando (edema) e podendo ganhar até 40% de seu peso nesse processo vital primário.<br>
+                        <strong>C está incorreta:</strong> A contração imediata tem a ver com fibras elásticas (primária) e a contração secundária tardia tem relação com miofibroblastos do leito receptor (não são responsáveis pela aderência inicial nas primeiras horas, que é feita por fibrina).<br>
+                        <strong>D está incorreta:</strong> Não há neovascularização verdadeira estabelecida em 24h.`
+                    },
+                    {
+                        id: 3,
+                        text: "Sobre as fases de 'pega' de um enxerto de pele, um residente de cirurgia plástica anota a cronologia da vascularização. A fase em que ocorre o alinhamento e a conexão entre as extremidades dos vasos capilares do enxerto e os vasos do hospedeiro é fundamental para a viabilidade a longo prazo. Este processo e seu período de maior atividade são, respectivamente:",
+                        options: [
+                            { id: 'A', text: "Inosculação; entre o 2º e o 6º dia pós-operatório." },
+                            { id: 'B', text: "Embebição plasmática; nas primeiras 48 horas." },
+                            { id: 'C', text: "Maturação tecidual; a partir do 7º dia até 1 ano." },
+                            { id: 'D', text: "Neovascularização endocondral; entre o 3º e o 10º dia." }
+                        ],
+                        correct: 'A',
+                        explanation: `<strong>Gabarito: A</strong><br>
+                        <strong>A está correta:</strong> A inosculação é o termo clássico que define o contato, alinhamento e reconexão (anastomose microscópica) entre a rede capilar cortada do enxerto e a nova rede vascular ascendente do leito receptor, ocorrendo principalmente do 2º ao 6º dia.<br>
+                        <strong>B está incorreta:</strong> A embebição plasmática domina as primeiras 48h e não envolve conexão vascular direta, apenas difusão e capilaridade fluida.<br>
+                        <strong>C está incorreta:</strong> A maturação ocorre semanas/meses depois, pautada por remodelamento de colágeno e retração, não alinhamento capilar.<br>
+                        <strong>D está incorreta:</strong> Ossificação endocondral é mecanismo de enxerto ósseo (crescimento de molde cartilaginoso), não tem qualquer relação com enxertos cutâneos puros.`
+                    },
+                    {
+                        id: 4,
+                        text: "A avaliação quantitativa e qualitativa do leito receptor é um preditor direto do sucesso da enxertia. Considere um paciente diabético com úlcera venosa crônica em membro inferior, apresentando tecido de granulação e exsudato. Para que um enxerto de pele tenha probabilidade de integração adequada, a carga bacteriana no tecido receptor deve ser obrigatoriamente inferior a:",
+                        options: [
+                            { id: 'A', text: "10³ bactérias por grama de tecido." },
+                            { id: 'B', text: "10⁴ bactérias por grama de tecido." },
+                            { id: 'C', text: "10⁵ bactérias por grama de tecido." },
+                            { id: 'D', text: "10⁶ bactérias por grama de tecido." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>C está correta:</strong> Para que um enxerto de pele "pegue" adequadamente, o leito deve estar limpo. A literatura clássica e as diretrizes determinam que uma contagem quantitativa acima de 10⁵ bactérias por grama de tecido configura infecção ativa grave e compromete irremediavelmente as fases de embebição e inosculação pela lise de fibrina e exsudação purulenta, levando à perda do fragmento.<br>
+                        <strong>A, B e D estão incorretas</strong> pelos motivos acima.`
+                    },
+                    {
+                        id: 5,
+                        text: "Durante a fase de maturação do enxerto, que pode durar de 72 horas a mais de um ano, ocorrem mudanças estruturais significativas. Qual das seguintes afirmações descreve corretamente um evento esperado nesta fase final?",
+                        options: [
+                            { id: 'A', text: "Formação da malha de fibrina que ancora o enxerto provisoriamente." },
+                            { id: 'B', text: "O ganho abrupto de peso do enxerto devido ao exsudato inflamatório local." },
+                            { id: 'C', text: "A falha na nutrição por capilaridade, levando à necrose central do enxerto." },
+                            { id: 'D', text: "O remodelamento tecidual e a retração definitiva após a reepitelização completa." }
+                        ],
+                        correct: 'D',
+                        explanation: `<strong>Gabarito: D</strong><br>
+                        <strong>A está incorreta:</strong> A malha de fibrina se forma de forma quase imediata nas primeiras 24 horas (Embebição).<br>
+                        <strong>B está incorreta:</strong> O ganho de peso pertence à fase muito precoce de hidratação plasmática.<br>
+                        <strong>C está incorreta:</strong> Falha nutricional ocorre precocemente em enxertos sobre leitos desfavoráveis, não é um processo esperado da fase de maturação saudável.<br>
+                        <strong>D está correta:</strong> A maturação vai de 72h até 1 ano. Neste período crônico ocorre o remodelamento final da matriz (após término da epitelização superficial), acompanhado de estabilização da retração ou atrofia cicatricial do contorno tecidual.`
+                    },
+                    {
+                        id: 6,
+                        text: "Um paciente submetido à enxertia cutânea em dorso da mão é orientado sobre a importância da imobilização rigorosa nos primeiros dias de pós-operatório. A justificativa fisiológica primária para esta conduta é evitar:",
+                        options: [
+                            { id: 'A', text: "Forças de cisalhamento que rompem a rede de inosculação em formação, levando à perda do enxerto." },
+                            { id: 'B', text: "O extravasamento de linfa que inibe a embebição plasmática nas primeiras 12 horas." },
+                            { id: 'C', text: "A contração primária imediata mediada pela elastina dérmica." },
+                            { id: 'D', text: "A proliferação exacerbada de queratinócitos a partir dos folículos pilosos transplantados." }
+                        ],
+                        correct: 'A',
+                        explanation: `<strong>Gabarito: A</strong><br>
+                        <strong>A está correta:</strong> A movimentação e cisalhamento (fricção horizontal) arrancam fisicamente as finas e frágeis conexões capilares (inosculações) que começam a brotar do leito vascular receptor para o enxerto, causando sangramento contido, hematoma e falha total por isquemia. O curativo compressivo e a imobilização são mandatórios.<br>
+                        <strong>B está incorreta:</strong> Linfa exsudará de qualquer forma, a falha é mecânica e hemodinâmica, não estritamente linfática.<br>
+                        <strong>C está incorreta:</strong> Contração primária se dá no instante do corte do tecido, independe de imobilização pós.<br>
+                        <strong>D está incorreta:</strong> A proliferação celular ocorre tardiamente e não afeta as bases mecânicas dos primeiros dias.`
+                    }
+                ]
+            },
+            {
+                topic: "Tópico 2: Espessura Cutânea, Contração e Cicatrização",
+                questions: [
+                    {
+                        id: 7,
+                        text: "Em um procedimento de reconstrução palpebral, o cirurgião opta pela retirada de um enxerto de espessura total da região retroauricular. Assim que o fragmento de pele é dissecado e liberado da área doadora, o cirurgião nota uma redução imediata em suas dimensões. O componente tecidual e o fenômeno responsáveis por este achado são:",
+                        options: [
+                            { id: 'A', text: "Miofibroblastos; contração secundária." },
+                            { id: 'B', text: "Fibras de elastina da derme; contração primária." },
+                            { id: 'C', text: "Queratinócitos basais; retração isquêmica." },
+                            { id: 'D', text: "Fáscia superficial profunda; espasmo actino-miosínico." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A está incorreta:</strong> Miofibroblastos habitam o leito receptor de cicatrização tardia e geram a contração secundária.<br>
+                        <strong>B está correta:</strong> O momento imediato à secção do enxerto na área doadora libera as tensões mecânicas mantidas pelas ricas fibras de elastina da derme, que funcionam como elásticos naturais da pele. Quanto mais derme o enxerto possui (como no de espessura total), mais elastina há, e maior a contração primária imediata.<br>
+                        <strong>C e D estão incorretas:</strong> Elementos sem relação com o recolhimento viscoelástico imediato da matriz colágena/elástica.`
+                    },
+                    {
+                        id: 8,
+                        text: "Um enxerto de pele parcial (fino) foi utilizado para cobrir uma extensa área de queimadura na articulação do cotovelo de um jovem. Após seis meses, o paciente retorna ao ambulatório apresentando importante limitação da extensão do membro devido a bridas cicatriciais na área receptora. A fisiopatologia deste quadro de contração secundária severa deve-se:",
+                        options: [
+                            { id: 'A', text: "À alta quantidade de anexos cutâneos transferidos com o enxerto parcial, que promovem fibrose excessiva." },
+                            { id: 'B', text: "Ao espesso coxim de colágeno dérmico transferido, que estimula a hipertrofia tecidual regional." },
+                            { id: 'C', text: "À menor quantidade de matriz dérmica no enxerto parcial, que oferece pouca resistência à ação dos miofibroblastos no leito da ferida." },
+                            { id: 'D', text: "À elevada retração das fibras elásticas que ocorre de forma tardia em enxertos com epiderme delgada." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>A está incorreta:</strong> Enxerto fino tem poucos anexos comparado ao total, e anexos ajudam em repilação, não determinam fibrose secundária massiva no leito.<br>
+                        <strong>B está incorreta:</strong> O enxerto parcial transferiu POUCO, e não espesso, coxim dérmico.<br>
+                        <strong>C está correta:</strong> A contração secundária ocorre no leito receptor. Os enxertos parciais, finos, quase não têm estrutura mecânica forte da derme densa (matriz dérmica). Consequentemente, não conseguem "segurar" nem inibir a força tensional gerada pela contração progressiva dos miofibroblastos da área ferida, levando a sérias bridas.<br>
+                        <strong>D está incorreta:</strong> Retração de fibras elásticas corresponde à contração primária (precoce e no fragmento solto).`
+                    },
+                    {
+                        id: 9,
+                        text: "Uma das grandes vantagens fisiológicas da utilização de enxertos de espessura parcial é o manejo facilitado da área doadora. Diferente dos enxertos totais, as áreas doadoras de enxertos parciais frequentemente cicatrizam de forma espontânea por segunda intenção. Isso é possível porque:",
+                        options: [
+                            { id: 'A', text: "A fáscia muscular exposta na área doadora possui alto poder de granulação e epitelização." },
+                            { id: 'B', text: "O fechamento primário por contração mediada por fibroblastos locais aproxima as bordas rapidamente em menos de 48 horas." },
+                            { id: 'C', text: "As células-tronco epidérmicas localizadas nas estruturas profundas da derme (como folículos pilosos e glândulas) permanecem no local e migram para reconstruir a epiderme." },
+                            { id: 'D', text: "A hipoderme remanescente estimula a metaplasia do tecido adiposo em queratinócitos funcionais." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>A está incorreta:</strong> A fáscia não fica exposta em doadoras de enxertos de pele.<br>
+                        <strong>B está incorreta:</strong> O fechamento não é primário por aproximação (isso ocorre em áreas doadoras de enxerto total, onde se sutura as bordas).<br>
+                        <strong>C está correta:</strong> O plano de corte do dermátomo raspa o topo da pele, preservando o estrato profundo da derme onde repousam folículos pilosos, glândulas sudoríparas e sebáceas. É nos invólucros epiteliais destes anexos que moram as células-tronco que migrarão pela derme exposta e reepitelizarão toda a ferida naturalmente.<br>
+                        <strong>D está incorreta:</strong> Não existe metaplasia de gordura para epitélio.`
+                    },
+                    {
+                        id: 10,
+                        text: "Você avalia dois pacientes no ambulatório de cirurgia reparadora: o Paciente X possui um defeito de 3x3 cm na região malar pós-ressecção de tumor; a Paciente Y possui uma área cruenta de 30x20 cm no flanco devido a uma fasciite necrotizante tratada. Considerando os princípios anatômicos e as características de integração dos enxertos, qual a conduta tática mais adequada?",
+                        options: [
+                            { id: 'A', text: "Enxerto parcial para o Paciente X (visando melhor textura facial) e enxerto total para a Paciente Y (visando menor contração secundária)." },
+                            { id: 'B', text: "Enxerto total para o Paciente X (melhor qualidade estética, menor discromia) e enxerto parcial para a Paciente Y (facilidade de integração e possibilidade de reepitelização da área doadora)." },
+                            { id: 'C', text: "Enxerto parcial de espessura grossa para ambos, pois equilibra o risco metabólico da área doadora com a excelência estética." },
+                            { id: 'D', text: "Enxerto total para ambos, garantindo que não haverá déficit na mobilidade local independente do sítio receptor." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A está incorreta:</strong> Enxerto parcial não tem boa textura facial e enxerto total em área imensa é inviável.<br>
+                        <strong>B está correta:</strong> Áreas funcionais/estéticas e pequenas (face) recebem primariamente Enxerto Total (menor contração secundária, cor parecida, textura idêntica). Grandes áreas extensas de trauma/infecção recebem Enxerto Parcial pois pega mais fácil em leitos limítrofes, rende áreas grandes e a área doadora regenera sozinha.<br>
+                        <strong>C e D estão incorretas</strong> pelas razões acima explicadas.`
+                    },
+                    {
+                        id: 11,
+                        text: "Um dos fatores avaliados a longo prazo em áreas enxertadas é a recuperação da sensibilidade neurológica. Ao comparar a fisiologia da reinervação entre os diferentes enxertos, é correto afirmar que no enxerto de pele de espessura total:",
+                        options: [
+                            { id: 'A', text: "O retorno da sensibilidade é mais rápido, porém difuso e menos específico, devido à ausência de anexos." },
+                            { id: 'B', text: "Não ocorre retorno sensorial significativo, visto que a placa motora e os receptores sensoriais são destruídos na captação." },
+                            { id: 'C', text: "A reinervação é mais rápida e intensa, favorecida pela fina espessura do tecido que facilita a penetração neural." },
+                            { id: 'D', text: "A reinervação é mais lenta, porém costuma ser mais intensa, específica e com maior possibilidade de retorno das diferentes modalidades táteis." }
+                        ],
+                        correct: 'D',
+                        explanation: `<strong>Gabarito: D</strong><br>
+                        <strong>D está correta:</strong> A derme completa do enxerto total já carrega consigo os terminais neurais remanescentes e uma arquitetura tecidual sofisticada. A reinervação demora mais a acontecer e a repenetrar essa grande espessura. Contudo, quando ocorre, atinge canais neurais preexistentes mais maduros, gerando respostas mais intensas, específicas e complexas (tato epicrítico e temperatura) quando comparada à disestesia fina do enxerto parcial.<br>
+                        <strong>A, B e C estão incorretas</strong> por entrarem em contradição direta com o princípio explicado acima.`
+                    },
+                    {
+                        id: 12,
+                        text: "Ao planejar um enxerto de pele de espessura parcial (EPEP), a subdivisão em fino, médio e grosso é clinicamente relevante. O uso de um EPEP fino (0,15 a 0,3 mm) apresenta como principal vantagem intraoperatória e pós-operatória precoce:",
+                        options: [
+                            { id: 'A', text: "A excelente inibição da contração secundária devido à rica matriz de colágeno." },
+                            { id: 'B', text: "A melhor correspondência de cor com a pele adjacente ao defeito." },
+                            { id: 'C', text: "A facilidade de integração e pega em feridas com leito de vascularização limítrofe." },
+                            { id: 'D', text: "A reinervação tátil discriminativa idêntica à da área receptora original em menos de 30 dias." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>A está incorreta:</strong> Ele NÃO tem rica matriz (é fino), e sofre grave contração secundária.<br>
+                        <strong>B está incorreta:</strong> A cor e textura são péssimos, ficando quase sempre muito discrômicos.<br>
+                        <strong>C está correta:</strong> O enxerto muito fino precisa de quase nenhuma demanda metabólica vascular inicial. Uma levíssima embebição plasmática o salva, e capilares muito tênues já são suficientes para inosculação epitelial. Em feridas críticas, de baixa vascularização ou queimaduras, são os que têm a maior taxa de integração ("pega").<br>
+                        <strong>D está incorreta:</strong> A reinervação é sempre inferior e lenta.`
+                    }
+                ]
+            },
+            {
+                topic: "Tópico 3: Técnicas Cirúrgicas, Planejamento e Áreas Doadoras",
+                questions: [
+                    {
+                        id: 13,
+                        text: "Em um grande queimado com restrição severa de áreas doadoras íntegras, a equipe cirúrgica opta por utilizar um 'mesher graft' (expansor de pele). O enxerto parcial colhido é passado no expansor com uma taxa de 1:1,5. Qual das alternativas traduz corretamente o impacto clínico primário dessa escolha técnica?",
+                        options: [
+                            { id: 'A', text: "Ocorre um ganho funcional estético superior, uma vez que a malha mimetiza as linhas de tensão de Langer." },
+                            { id: 'B', text: "A técnica reduz o risco de perda do enxerto por coleção líquida (hematoma/seroma) e permite cobrir áreas maiores, embora à custa de um resultado estético inferior por cicatrização de segunda intenção nos interstícios." },
+                            { id: 'C', text: "O enxerto em malha apresenta contração primária nula, sendo o padrão-ouro para áreas de dobras articulares em pediatria." },
+                            { id: 'D', text: "A expansão de 1:1,5 aumenta a densidade capilar local, acelerando o retorno da pigmentação natural da pele." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A está incorreta:</strong> O resultado estético é francamente inferior devido à marcação de "escama de peixe" ou reticulado.<br>
+                        <strong>B está correta:</strong> Ao passar pela malha, o enxerto ganha furos/fenestrações. Isso expande a área total (cobre feridas maiores com menos pele) e os "furos" servem como drenos naturais: sangue e seroma escapam, impedindo coleções perigosas embaixo do enxerto.<br>
+                        <strong>C está incorreta:</strong> A contração secundária é altíssima (deve-se EVITAR grandes malhas sobre articulações, se possível).<br>
+                        <strong>D está incorreta:</strong> A malha não altera densidade vascular e o resultado é discrômico.`
+                    },
+                    {
+                        id: 14,
+                        text: "O cálculo dimensional exato de um enxerto requer predição do comportamento viscoelástico do tecido. Para a reconstrução de um defeito circular na face anterior do pescoço, decidiu-se usar um enxerto de pele total. O cirurgião desenha o molde do leito receptor na área doadora. Considerando a técnica cirúrgica padrão de captação, o formato marcado na área doadora deverá ser:",
+                        options: [
+                            { id: 'A', text: "Exatamente do mesmo tamanho da área receptora, pois a sutura sob leve tensão facilita a embebição plasmática." },
+                            { id: 'B', text: "Cerca de 10% a 20% maior que a área receptora, compensando a retração imediata da elastina dérmica e evitando exposição marginal do leito." },
+                            { id: 'C', text: "Cerca de 10% a 20% menor que a área receptora, induzindo o estiramento mecânico que alinha as fibras de colágeno." },
+                            { id: 'D', text: "Expandido em 50% através de incisões relaxadoras de Riverdin para prevenir hematoma precoce." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A está incorreta:</strong> O estiramento mecânico cria tensão vascular, promovendo isquemia do enxerto antes da inosculação.<br>
+                        <strong>B está correta:</strong> A recomendação clássica em Enxerto de Espessura Total é desenhar a área doadora LEVEMENTE maior (aprox. 10 a 20%) que o defeito. Como esse enxerto traz toda a derme, carrega muita elastina livre. Ao ser cortado, "encolhe" (contração primária). Se for cortado do tamanho exato, ao ser fixado ele ficará sob tração.<br>
+                        <strong>C está incorreta:</strong> O estiramento compromete os canais de difusão de fluidos.<br>
+                        <strong>D está incorreta:</strong> Riverdin refere-se a selos de pele (estampilha), não tem relação direta com o cálculo da margem e 50% é exagerado.`
+                    },
+                    {
+                        id: 15,
+                        text: "Durante a antissepsia e preparo para a captação de um enxerto parcial na face anterior da coxa, o cirurgião realiza a infiltração do tecido celular subcutâneo com técnica tumescente (solução salina associada a vasoconstritor). Os objetivos biomecânicos e hemodinâmicos dessa infiltração são, respectivamente:",
+                        options: [
+                            { id: 'A', text: "Reduzir o sangramento local e causar turgidez tecidual, criando uma superfície plana e firme que facilita o deslizamento da lâmina do dermátomo." },
+                            { id: 'B', text: "Promover vasodilatação reativa imediata e anestesia sensitiva apenas da epiderme superficial." },
+                            { id: 'C', text: "Destruir folículos pilosos quimicamente e afrouxar o tecido conectivo para coleta exclusiva de derme reticular." },
+                            { id: 'D', text: "Prevenir a inosculação invertida e inibir a cascata de coagulação no leito vascular peridural." }
+                        ],
+                        correct: 'A',
+                        explanation: `<strong>Gabarito: A</strong><br>
+                        <strong>A está correta:</strong> A infiltração de volumes de soro com adrenalina sob pressão na hipoderme hidrata e estica fortemente a pele (tumescência). O tecido rígido impede o "enrugamento" frente à faca do dermátomo, garantindo lâminas regulares. O vasoconstritor garante hemostasia capilar, diminuindo sangramento da área doadora.<br>
+                        <strong>B está incorreta:</strong> Vasoconstritor causa vasoCONSTRIÇÃO, não dilatação reativa.<br>
+                        <strong>C está incorreta:</strong> A solução não é citotóxica/destrutiva, apenas hidro-dissecante volumétrica.<br>
+                        <strong>D está incorreta:</strong> Nada a ver com espaço peridural ou inosculação invertida.`
+                    },
+                    {
+                        id: 16,
+                        text: "O instrumento escolhido para captação do enxerto impacta a qualidade do tecido obtido. O uso de um dermátomo (manual ou elétrico) em contraposição à lâmina de bisturi livre oferece a seguinte vantagem mecânica preponderante:",
+                        options: [
+                            { id: 'A', text: "Permite a coleta isolada de hipoderme estrutural sem agredir a derme adjacente." },
+                            { id: 'B', text: "Assegura a obtenção de espessura estritamente total com inclusão da fáscia superficialis." },
+                            { id: 'C', text: "Garante a regularidade padronizada e calibrada da espessura do enxerto, sendo de mais fácil manuseio para obter tecidos parciais uniformes." },
+                            { id: 'D', text: "Impede mecanicamente a ocorrência de contração primária imediata no enxerto captado." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>A está incorreta:</strong> Enxerto não colhe hipoderme (isso seria retalho cutâneo livre sem microcirurgia = inviável).<br>
+                        <strong>B está incorreta:</strong> Dermátomos cortam pele de espessura PARCIAL. Para enxerto total usa-se o bisturi.<br>
+                        <strong>C está correta:</strong> Instrumentos modernos padronizados com espassadores garantem o desbaste uniforme de grandes áreas contínuas. Com bisturi livre a regularidade em longas faixas é impossível; o manuseio elétrico previne sulcos e aprofundamentos iatrogênicos.<br>
+                        <strong>D está incorreta:</strong> O dermátomo não altera propriedades moleculares de contração elástica do colágeno.`
+                    },
+                    {
+                        id: 17,
+                        text: "A escolha anatômica da área doadora para enxertos totais na face deve seguir o princípio da similaridade histológica e camuflagem cicatricial. Dentre as opções abaixo, qual representa o local doador clássico e preferencial para reconstrução de defeito cutâneo na região palpebral?",
+                        options: [
+                            { id: 'A', text: "Região inguinal." },
+                            { id: 'B', text: "Região infraumbilical." },
+                            { id: 'C', text: "Região retroauricular ou supraclavicular." },
+                            { id: 'D', text: "Couro cabeludo com técnica de tumescência." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>C está correta:</strong> Reconstruções palpebrais requerem enxerto de espessura total, contudo a pele é muito fina. A região retroauricular e a fossa supraclavicular são as áreas primárias de eleição, uma vez que espelham exatamente a textura ultrafina palpebral, não têm anexos densos capilares grossos e combinam com a cor facial (evitando as discromias de áreas cobertas pelo sol, como a virilha). O fechamento primário fica escamoteado atrás da orelha.<br>
+                        <strong>A, B e D estão incorretas</strong> por não apresentarem as mesmas qualidades descritas acima.`
+                    },
+                    {
+                        id: 18,
+                        text: "Um enxerto de pele em lâmina (não fenestrado) foi escolhido para cobrir um defeito traumático limpo no terço distal da perna esquerda de um paciente jovem. Esta técnica foi priorizada pela equipe cirúrgica em detrimento do enxerto em malha primariamente porque:",
+                        options: [
+                            { id: 'A', text: "Apresenta o menor número de complicações imediatas, anulando o risco de seroma e edema local." },
+                            { id: 'B', text: "É a única técnica que não requer qualquer tipo de imobilização pós-operatória." },
+                            { id: 'C', text: "Oferece menor contração secundária e melhor resultado estético final na ausência de expansão intersticial." },
+                            { id: 'D', text: "Permite a cobertura de superfícies articulares expostas sem a necessidade de tecido de granulação ou fáscia íntegra." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>A está incorreta:</strong> É o oposto. Ele apresenta MAIOR risco de coleções imediatas (seroma/hematoma), pois não é fenestrado em malha (líquidos se acumulam se não for feita perfuração intencional ou hemostasia estrita).<br>
+                        <strong>B está incorreta:</strong> Qualquer enxerto requer estrita imobilização para sucesso primário.<br>
+                        <strong>C está correta:</strong> Enxertos em Lâmina "fechados" previnem a infiltração por tecido de granulação fibrótico em forma de teia de aranha, inibindo a contração secundária severa. Seu efeito cosmético linear/contínuo é muito superior ao da malha.<br>
+                        <strong>D está incorreta:</strong> Nem malha nem lâmina "pegam" diretamente sobre tecido puramente articular despido sem leito vascularizado.`
+                    }
+                ]
+            },
+            {
+                topic: "Tópico 4: Complicações e Enxertos Especiais",
+                questions: [
+                    {
+                        id: 19,
+                        text: "No 4º dia pós-operatório de uma enxertia em lâmina no dorso do antebraço, ao abrir o curativo, o médico observa uma área central abaulada, arroxeada e flutuante sob o enxerto, que ainda não aderiu firmemente ao leito nesse setor. O diagnóstico e a conduta terapêutica imediata mais apropriados são:",
+                        options: [
+                            { id: 'A', text: "Hematoma subjacente; realizar pequena incisão sobre a coleção, drenar o conteúdo e reaproximar o enxerto com curativo compressivo." },
+                            { id: 'B', text: "Infecção invasiva por Pseudomonas; iniciar debridamento excisional de todo o enxerto e prescrever antibioticoterapia venosa." },
+                            { id: 'C', text: "Rejeição imunológica do autoenxerto; prescrever corticoterapia tópica de alta potência e imunossupressores sistêmicos." },
+                            { id: 'D', text: "Discromia transitória por inosculação aberrante; conduta expectante, apenas trocando o curativo por malha não aderente." }
+                        ],
+                        correct: 'A',
+                        explanation: `<strong>Gabarito: A</strong><br>
+                        <strong>A está correta:</strong> A história de abaulamento, flutuação e coloração vinhosa/violácea nos primeiros dias é o sinal clássico de hematoma precoce. O sangue impede o contato da derme livre com os capilares ascendentes, inviabilizando embebição e inosculação. A conduta é drenar imediatamente e refazer a compressão.<br>
+                        <strong>B está incorreta:</strong> Infecção cursaria com hiperemia, febre e secreção purulenta amarelada/esverdeada de odor pútrido, não apenas flutuação vinhosa local.<br>
+                        <strong>C está incorreta:</strong> Autoenxertos (do próprio indivíduo) não sofrem rejeição imune.<br>
+                        <strong>D está incorreta:</strong> Discromia é evento tardio e não causa "flutuação" e abaulamento.`
+                    },
+                    {
+                        id: 20,
+                        text: "Em uma cirurgia maxilofacial complexa, o paciente é submetido à reconstrução mandibular com enxerto ósseo particulado retirado da crista ilíaca. Sobre a fisiologia e estrutura deste tipo de enxerto especial, é correto afirmar:",
+                        options: [
+                            { id: 'A', text: "Sua viabilidade é garantida por embebição plasmática indefinida, sem necessidade de neovascularização." },
+                            { id: 'B', text: "É composto predominantemente por cartilagem fibrosa que sofrerá metaplasia condrogênica." },
+                            { id: 'C', text: "Envolve um ciclo de remodelação tecidual caracterizado pela ação anabólica dos osteoblastos e catabólica dos osteoclastos, originando-se de tecido mesenquimal." },
+                            { id: 'D', text: "No leito receptor mandibular ocorre primariamente a ossificação endocondral pura sem infiltrado inflamatório local." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>A está incorreta:</strong> O osso exige densa neovascularização capilar infiltrada entre o tecido esponjoso para vitalizar.<br>
+                        <strong>B está incorreta:</strong> Crista ilíaca transfere osso cortical-esponjoso (membranoso), não cartilagem fibrosa avascular.<br>
+                        <strong>C está correta:</strong> Osso é derivado mesenquimal. Reconstruções ósseas estruturais passam por remodelação guiada (osteoclastos reabsorvem o arcabouço antigo doado e osteoblastos depositam nova matriz mineralizada baseando-se no molde antigo).<br>
+                        <strong>D está incorreta:</strong> Ossificação craniofacial madura baseia-se fortemente em ossificação intramembranosa, e sempre há infiltrado inflamatório e neovascularização associados à integração.`
+                    },
+                    {
+                        id: 21,
+                        text: "O enxerto de cartilagem é amplamente utilizado em rinoplastias e reconstruções auriculares. Este tecido possui uma característica metabólica e de difusão única que deve ser considerada no ato cirúrgico. Assinale a alternativa que descreve essa característica e o tipo histológico mais comum utilizado:",
+                        options: [
+                            { id: 'A', text: "Possui rica rede vascular intrínseca; cartilagem elástica." },
+                            { id: 'B', text: "É um tecido avascular, cuja nutrição e difusão de oxigênio dependem primariamente da água na matriz de proteoglicanos; cartilagem hialina." },
+                            { id: 'C', text: "Depende da inosculação de capilares diretos nos condrócitos hipertróficos nas primeiras 24h; cartilagem fibrosa." },
+                            { id: 'D', text: "Sobrevive apenas se anastomosado microcirurgicamente à rede arterial da fáscia de cobertura temporal; cartilagem hialina." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A e D estão incorretas:</strong> A cartilagem madura é essencialmente AVASCULAR fisiologicamente.<br>
+                        <strong>B está correta:</strong> A ausência vascular é a base da cartilagem. Os condrócitos mantêm metabolismo dependendo das trocas de nutrientes que transitam por "difusão hídrica" pelo mar de matriz extracelular (proteoglicanos altamente hidrofílicos que retêm água na trama de colágeno). A cartilagem hialina (rinoplastias/costela) é o tipo morfológico prevalente desta aplicação.<br>
+                        <strong>C está incorreta:</strong> Não há alinhamento endo-condro capilar hipertrófico direto (inosculação vascular) entrando na cartilagem limpa em reconstruções livres típicas de nariz/orelha.`
+                    },
+                    {
+                        id: 22,
+                        text: "Para o manejo da dor neuropática persistente e no tratamento do rebaixamento atrófico de cicatrizes profundas, uma modalidade específica de transferência de tecido avascular tem sido amplamente utilizada devido aos seus efeitos de regeneração tecidual e ação anti-inflamatória. Trata-se do:",
+                        options: [
+                            { id: 'A', text: "Aloenxerto de matriz dérmica acelular (Integra®)." },
+                            { id: 'B', text: "Enxerto em estampilha ('ilhas de Riverdin')." },
+                            { id: 'C', text: "Lipoenxerto (enxerto de gordura/fat graft), devido à presença de células-tronco derivadas do tecido adiposo." },
+                            { id: 'D', text: "Xenoenxerto suíno purificado liofilizado." }
+                        ],
+                        correct: 'C',
+                        explanation: `<strong>Gabarito: C</strong><br>
+                        <strong>C está correta:</strong> O tecido adiposo não funciona clinicamente apenas pelo aspecto mecânico físico de preenchimento ("fat grafting"). A fração vascular estromal contém "células-tronco derivadas de tecido adiposo" (ADSCs), com enorme poder de liberação local de fatores de crescimento de caráter anti-inflamatório, redutores de cicatriz patológica, e são usados modernamente até para bloquear o eixo periférico da dor neuropática (como pós-mastectomias, retrações etc).<br>
+                        <strong>A, B e D estão incorretas:</strong> Esses enxertos/substitutos não possuem essas potentes células-tronco ativas carreadas a fresco.`
+                    },
+                    {
+                        id: 23,
+                        text: "O uso de substitutos biológicos e xenoenxertos tem revolucionado o tratamento de grandes queimados no Brasil, sendo a pele de Tilápia-do-Nilo uma opção viável e de baixo custo. A eficácia biológica desse material como curativo temporário (biológico) deve-se primariamente a:",
+                        options: [
+                            { id: 'A', text: "Presença de imunoglobulinas ativas que erradicam infecções por Staphylococcus aureus no leito da ferida." },
+                            { id: 'B', text: "Semelhança histomorfológica com a pele humana, possuindo alta concentração de colágeno tipo I, umidade adequada e resistência à tração." },
+                            { id: 'C', text: "Capacidade de se transformar definitivamente na derme reticular do hospedeiro após 30 dias de integração cruzada (xeno-integração)." },
+                            { id: 'D', text: "Alto poder imunossupressor local que impede a rejeição aguda de autoenxertos aplicados simultaneamente sobre a escara necrótica." }
+                        ],
+                        correct: 'B',
+                        explanation: `<strong>Gabarito: B</strong><br>
+                        <strong>A está incorreta:</strong> A pele da tilápia não provê imunidade humoral ativa (anticorpos circulantes locais vivos) para erradicar infecções bacterianas cruzadas agudas.<br>
+                        <strong>B está correta:</strong> O uso inovador deste curativo biológico no Brasil baseia-se na convergência histomorfológica da pele de tilápia, que contém grande quantidade de colágeno tipo I, estabilidade umidificante prolongada e elevadíssima resistência e força tênsil. Impede desidratação da ferida cruenta e reduz drasticamente a dor em pacientes queimados (agindo como curativo biológico tampão formidável e barato).<br>
+                        <strong>C e D estão incorretas:</strong> Xenoenxertos não se convertem na derme do hospedeiro permanentemente nem geram imunossupressão local imunomoduladora tolerante sistêmica celular de base.`
+                    },
+                    {
+                        id: 24,
+                        text: "Um paciente idoso apresenta úlcera por pressão isquiática estágio IV crônica. No fundo da lesão há exposição do tendão sem peritendão e de osso sem periósteo. Após cultura negativa e debridamento mecânico rigoroso, a ferida apresenta-se limpa. A indicação de cobertura tecidual com enxerto de pele parcial nesta situação é:",
+                        options: [
+                            { id: 'A', text: "Plenamente indicada, pois a ausência de infecção garante a fase de embebição plasmática." },
+                            { id: 'B', text: "Indicada apenas se for utilizado o expansor em malha (mesher graft), que permite a drenagem óssea adjacente." },
+                            { id: 'C', text: "Contraindicada, pois a epiderme do paciente idoso não possui densidade celular suficiente para vascularizar um tendão." },
+                            { id: 'D', text: "Contraindicada, pois leitos desprovidos de suprimento capilar intrínseco (osso cortical denudado e tendão sem peritendão) são incapazes de nutrir o enxerto livre avascular, necessitando de confecção de um retalho." }
+                        ],
+                        correct: 'D',
+                        explanation: `<strong>Gabarito: D</strong><br>
+                        <strong>D está correta:</strong> Regra áurea da cirurgia reconstrutiva: tecidos avasculares/isquêmicos basais, como tendão exposto sem peritendão e osso sem periósteo, não possuem capilares para promover embebição e inosculação para um fragmento de pele avascular livre posto acima deles. O enxerto livre sofrerá necrose rápida e inevitável. Nesses casos de exposições "nobres" profundas isquêmicas de superfície, a indicação técnica obrigatória é o Retalho (tecido transposto com sua própria artéria/veia).<br>
+                        <strong>A, B e C estão incorretas</strong> por inferirem que o enxerto pode pegar em tecido avascular/leito inadequado apenas porque está "limpo" de infecção.`
+                    }
+                ]
+            }
+        ];
+
+        let state = {
+            answered: {}, // qId -> selected option ID
+            score: 0
+        };
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((section, sIndex) => {
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'mb-12';
+                
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'text-2xl font-bold text-slate-700 border-b-2 border-blue-500 pb-2 mb-6';
+                titleEl.textContent = section.topic;
+                sectionEl.appendChild(titleEl);
+
+                const questionsContainer = document.createElement('div');
+                questionsContainer.className = 'space-y-8';
+
+                section.questions.forEach((q, qIndex) => {
+                    const qCard = document.createElement('div');
+                    qCard.className = 'bg-white rounded-xl shadow-md p-6 border border-slate-100';
+                    qCard.id = `q-${q.id}`;
+
+                    const header = document.createElement('h4');
+                    header.className = 'text-lg font-semibold text-slate-800 mb-4 leading-relaxed';
+                    header.innerHTML = `<span class="text-blue-600">Questão ${q.id}:</span> ${q.text}`;
+                    qCard.appendChild(header);
+
+                    const optionsList = document.createElement('div');
+                    optionsList.className = 'space-y-3';
+                    optionsList.id = `options-${q.id}`;
+
+                    q.options.forEach(opt => {
+                        const optEl = document.createElement('div');
+                        optEl.className = 'option-card border border-slate-200 rounded-lg p-4 cursor-pointer hover:bg-slate-50 text-slate-700 flex items-start gap-3';
+                        optEl.id = `opt-${q.id}-${opt.id}`;
+                        optEl.onclick = () => selectOption(q.id, opt.id);
+                        
+                        optEl.innerHTML = `
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full border border-slate-400 flex items-center justify-center font-bold text-sm" id="circle-${q.id}-${opt.id}">${opt.id}</div>
+                            <div class="leading-relaxed select-none">${opt.text}</div>
+                        `;
+                        optionsList.appendChild(optEl);
+                    });
+
+                    qCard.appendChild(optionsList);
+
+                    const btnContainer = document.createElement('div');
+                    btnContainer.className = 'mt-6 flex justify-end';
+
+                    const checkBtn = document.createElement('button');
+                    checkBtn.className = 'bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium py-2 px-6 rounded-lg transition';
+                    checkBtn.id = `btn-${q.id}`;
+                    checkBtn.textContent = 'Verificar Resposta';
+                    checkBtn.disabled = true;
+                    checkBtn.onclick = () => checkAnswer(q.id);
+                    btnContainer.appendChild(checkBtn);
+
+                    qCard.appendChild(btnContainer);
+
+                    const explContainer = document.createElement('div');
+                    explContainer.className = 'mt-6 p-5 bg-slate-50 border-l-4 border-blue-500 rounded-r text-sm text-slate-700 explanation-content hidden';
+                    explContainer.id = `expl-${q.id}`;
+                    explContainer.innerHTML = q.explanation;
+                    qCard.appendChild(explContainer);
+
+                    questionsContainer.appendChild(qCard);
+                });
+
+                sectionEl.appendChild(questionsContainer);
+                container.appendChild(sectionEl);
+            });
+        }
+
+        function selectOption(qId, optId) {
+            if (state.answered[qId]) return; // Já respondida, trava seleção
+
+            // Limpar seleções anteriores nesta questão
+            const qData = getQuestionData(qId);
+            qData.options.forEach(o => {
+                const el = document.getElementById(`opt-${qId}-${o.id}`);
+                const circle = document.getElementById(`circle-${qId}-${o.id}`);
+                el.classList.remove('border-blue-500', 'bg-blue-50');
+                circle.classList.remove('bg-blue-500', 'text-white', 'border-blue-500');
+            });
+
+            // Selecionar atual
+            const selectedEl = document.getElementById(`opt-${qId}-${optId}`);
+            const selectedCircle = document.getElementById(`circle-${qId}-${optId}`);
+            selectedEl.dataset.selected = optId;
+            selectedEl.classList.add('border-blue-500', 'bg-blue-50');
+            selectedCircle.classList.add('bg-blue-500', 'text-white', 'border-blue-500');
+
+            // Habilitar botão
+            const btn = document.getElementById(`btn-${qId}`);
+            btn.disabled = false;
+            btn.dataset.selected = optId;
+        }
+
+        function checkAnswer(qId) {
+            const btn = document.getElementById(`btn-${qId}`);
+            const selectedOptId = btn.dataset.selected;
+            const qData = getQuestionData(qId);
+            const correctOptId = qData.correct;
+
+            if (!selectedOptId) return;
+
+            // Trava estado
+            state.answered[qId] = selectedOptId;
+            btn.classList.add('hidden'); // Esconde o botão
+
+            // Mostra o comentário
+            document.getElementById(`expl-${qId}`).classList.remove('hidden');
+
+            // Estilizar acertos/erros
+            qData.options.forEach(o => {
+                const el = document.getElementById(`opt-${qId}-${o.id}`);
+                const circle = document.getElementById(`circle-${qId}-${o.id}`);
+                
+                // Travar hover e cursor
+                el.classList.remove('cursor-pointer', 'hover:bg-slate-50');
+                
+                if (o.id === correctOptId) {
+                    // Certa
+                    el.classList.remove('border-slate-200', 'border-blue-500', 'bg-blue-50');
+                    el.classList.add('border-green-500', 'bg-green-50', 'text-green-900');
+                    circle.classList.add('bg-green-500', 'text-white', 'border-green-500');
+                    circle.innerHTML = '✓';
+                } else if (o.id === selectedOptId && selectedOptId !== correctOptId) {
+                    // Errada selecionada
+                    el.classList.remove('border-slate-200', 'border-blue-500', 'bg-blue-50');
+                    el.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    circle.classList.add('bg-red-500', 'text-white', 'border-red-500');
+                    circle.innerHTML = '✗';
+                } else {
+                    // Outras opções inativas
+                    el.classList.add('opacity-50');
+                }
+            });
+
+            // Atualiza Score
+            if (selectedOptId === correctOptId) {
+                state.score++;
+                document.getElementById('score').textContent = state.score;
+            }
+
+            // Verifica se terminou todas
+            if (Object.keys(state.answered).length === 24) {
+                document.getElementById('finish-container').classList.remove('hidden');
+            }
+        }
+
+        function getQuestionData(qId) {
+            for (let s of quizData) {
+                for (let q of s.questions) {
+                    if (q.id === qId) return q;
+                }
+            }
+            return null;
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
